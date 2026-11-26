@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Augmentation Studio — ArtifactAugment AI{% endblock %}
+{% block content %}
+<section class="page-heading section-wrap"><div><div class="eyebrow"><span class="eyebrow-dot"></span> IMAGE PROCESSING WORKSPACE</div><h1>Augmentation <span>studio</span></h1><p>Introduce controlled photography variation, inspect real output and keep every image connected to its source.</p></div><div class="heading-meta"><span class="live-pill"><i></i> PROCESSING LOCALLY</span><span class="mono">OPEN CV · ALBUMENTATIONS</span></div></section>
+<section class="studio-layout section-wrap">
+  <aside class="studio-sidebar panel">
+    <div class="panel-heading"><div><span class="panel-kicker">01 / SOURCE</span><h2>Artifact images</h2></div><span class="step-count">01</span></div>
+    <label class="dropzone" id="dropzone" for="imageInput"><input id="imageInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple hidden><span class="upload-icon">↥</span><strong>Drop images here</strong><span>or <u>browse files</u></span><small>JPG, JPEG, PNG, WebP · up to 16 MB each · 24 per batch</small></label>
+    <div class="selected-list" id="selectedList"><div class="empty-upload"><span>＋</span><p>Selected images will appear here.</p></div></div>
+    <label class="field-label" for="categoryInput">Collection category</label><input class="text-input" id="categoryInput" maxlength="48" placeholder="e.g. Ceramic vessels" value="Uncategorized">
+    <div class="source-foot"><span class="privacy-icon">⌑</span><span>Source images are stored in your local project dataset. They are never overwritten.</span></div>
+  </aside>
+
+  <section class="studio-main">
+    <div class="preview-panel panel">
+      <div class="panel-heading"><div><span class="panel-kicker">02 / SOURCE PREVIEW</span><h2>Examine your source</h2></div><span class="mono" id="previewSize">NO IMAGE SELECTED</span></div>
+      <div class="image-stage" id="imageStage"><div class="stage-empty"><span class="stage-cross">＋</span><strong>Your image will appear here</strong><small>Choose a source image to preview its detail.</small></div></div>
+      <div class="preview-caption"><span id="previewName">Waiting for an image</span><span id="previewMeta" class="mono">—</span></div>
+    </div>
+    <section class="results-panel panel" id="resultsPanel" hidden>
+      <div class="panel-heading"><div><span class="panel-kicker">04 / GENERATED OUTPUT</span><h2>Variation gallery</h2></div><a class="button button-small button-quiet" href="/api/export.zip">Download dataset ZIP ↓</a></div>
+      <div class="result-summary" id="resultSummary"></div><div class="result-grid" id="resultGrid"></div>
+    </section>
+  </section>
+
+  <aside class="controls-panel panel">
+    <div class="panel-heading"><div><span class="panel-kicker">03 / CONFIGURE</span><h2>Transformations</h2></div><span class="controls-glyph">⌘</span></div>
+    <div class="control-section"><div class="control-title"><span>Lighting variation</span><label class="switch"><input type="checkbox" id="lightingToggle" checked><i></i></label></div><div class="range-row"><label for="brightness">Brightness <span id="brightnessValue">18%</span></label><input class="range-control" id="brightness" type="range" min="0" max="45" value="18"><div class="range-hints"><span>SUBTLE</span><span>STRONG</span></div></div><div class="range-row"><label for="contrast">Contrast <span id="contrastValue">22%</span></label><input class="range-control" id="contrast" type="range" min="0" max="40" value="22"><div class="range-hints"><span>SOFT</span><span>DEFINED</span></div></div><div class="range-row"><label for="gamma">Gamma span <span id="gammaValue">0.78 – 1.28</span></label><input class="range-control" id="gamma" type="range" min="0" max="100" value="52"><div class="range-hints"><span>LOW LIGHT</span><span>BRIGHT</span></div></div><div class="range-row"><label for="illumination">Directional light <span id="illuminationValue">12%</span></label><input class="range-control" id="illumination" type="range" min="0" max="30" value="12"><div class="range-hints"><span>OFF</span><span>GENTLE</span></div></div></div>
+    <div class="control-divider"></div>
+    <div class="control-section"><div class="control-title"><span>Viewing angle</span><label class="switch"><input type="checkbox" id="geometryToggle" checked><i></i></label></div><div class="range-row"><label for="rotation">Rotation limit <span id="rotationValue">12°</span></label><input class="range-control" id="rotation" type="range" min="0" max="35" value="12"><div class="range-hints"><span>0°</span><span>35°</span></div></div><div class="range-row"><label for="perspective">Perspective <span id="perspectiveValue">6%</span></label><input class="range-control" id="perspective" type="range" min="0" max="14" value="6"><div class="range-hints"><span>OFF</span><span>GENTLE</span></div></div><div class="check-row"><input id="flipToggle" type="checkbox" checked><label for="flipToggle">Occasional horizontal flip</label></div><div class="check-row"><input id="verticalFlipToggle" type="checkbox"><label for="verticalFlipToggle">Occasional vertical flip</label></div></div>
+    <div class="control-divider"></div>
+    <div class="control-section compact-controls"><label class="field-label" for="probability">Transform probability <span id="probabilityValue">85%</span></label><input class="range-control" id="probability" type="range" min="10" max="100" value="85"><label class="field-label variation-label" for="variationCount">Variations per image</label><div class="stepper"><button type="button" id="variationMinus" aria-label="Decrease variation count">−</button><input id="variationCount" type="number" min="1" max="16" value="4"><button type="button" id="variationPlus" aria-label="Increase variation count">+</button></div><label class="field-label seed-label" for="seedInput">Reproducible random seed <span>(optional)</span></label><input class="text-input mono-input" id="seedInput" type="number" value="42"></div>
+    <div class="generate-wrap"><button class="button button-primary button-generate" id="generateButton"><span>Generate variations</span><span>↗</span></button><small>Runs OpenCV and Albumentations locally</small></div>
+  </aside>
+</section>
+
+<section class="job-progress section-wrap panel" id="jobProgress" hidden><div class="progress-top"><div><span class="panel-kicker">LIVE JOB STATUS</span><h2 id="jobTitle">Processing image batch</h2></div><span class="job-status-badge" id="jobStatus">QUEUED</span></div><div class="progress-rail"><span id="progressFill"></span></div><div class="progress-meta"><span id="progressStage">Waiting for worker…</span><span id="progressPercent">0%</span></div><div class="stage-chips" id="stageChips"></div><details class="processing-log"><summary>Processing log <span id="logCount">0 events</span></summary><div id="logList"></div></details></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/augmentation.js') }}"></script>{% endblock %}

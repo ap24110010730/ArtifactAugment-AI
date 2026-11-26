@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d17">
+  <meta name="description" content="A local museum artifact photography augmentation and dataset preparation studio.">
+  <title>{% block title %}ArtifactAugment AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/design-system.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body data-page="{{ request.endpoint or 'home' }}">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="ArtifactAugment AI home">
+      <span class="brand-mark"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 5h14l-1.6 4.2a5.8 5.8 0 0 0 0 4.1L23 21H5l3.6-7.7a5.8 5.8 0 0 0 0-4.1L7 5Z"/><path d="M9.4 8.5h9.2m-10 9h10.8"/></svg></span>
+      <span class="brand-copy"><strong>Artifact<span>Augment</span></strong><small>HERITAGE IMAGING STUDIO</small></span>
+    </a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="{{ url_for('home') }}" data-nav="home">Overview</a>
+      <a href="{{ url_for('studio') }}" data-nav="studio">Studio</a>
+      <a href="{{ url_for('dataset_page') }}" data-nav="dataset">Dataset</a>
+      <a href="{{ url_for('pipeline_page') }}" data-nav="pipeline">Pipeline</a>
+      <a href="{{ url_for('tensorflow_page') }}" data-nav="tensorflow">TensorFlow</a>
+      <a href="{{ url_for('about') }}" data-nav="about">About</a>
+    </nav>
+    <div class="topbar-end"><span class="local-indicator"><i></i> LOCAL WORKSPACE</span><a class="avatar" href="{{ url_for('about') }}" aria-label="About the project">AA</a></div>
+  </header>
+
+  <main class="site-main">{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="footer-top"><a class="brand footer-brand" href="{{ url_for('home') }}"><span class="brand-mark"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 5h14l-1.6 4.2a5.8 5.8 0 0 0 0 4.1L23 21H5l3.6-7.7a5.8 5.8 0 0 0 0-4.1L7 5Z"/><path d="M9.4 8.5h9.2m-10 9h10.8"/></svg></span><span class="brand-copy"><strong>Artifact<span>Augment</span></strong><small>HERITAGE IMAGING STUDIO</small></span></a><p>Controlled photography variation for careful research workflows.</p><span class="footer-version">LOCAL · UNIVERSITY PROJECT</span></div>
+    <div class="footer-bottom"><div class="footer-team"><span>PROJECT TEAM</span><span>Sai Subash Raja</span><span>Khushwanth Medarametla</span><span>Shreyank Gautam Madhyanapu</span><span>Venu Madhav Kodipalli</span></div><span class="copyright">© 2026 ArtifactAugment AI</span></div>
+  </footer>
+  <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

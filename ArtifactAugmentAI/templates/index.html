@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}ArtifactAugment AI — Museum Artifact Image Augmenter{% endblock %}
+{% block content %}
+<section class="hero museum-hero section-wrap">
+  <div class="hero-copy reveal">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> MUSEUM PHOTOGRAPHY · AI DATA PREPARATION</div>
+    <h1>Preserving Heritage.<br><span>Powered by Intelligence.</span></h1>
+    <p class="hero-lede">Transform museum artifact photographs into diverse, high-quality training data through intelligent lighting and geometric image augmentation.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{{ url_for('studio') }}">Start Augmenting <span>↗</span></a>
+      <a class="button button-quiet" href="{{ url_for('dataset_page') }}">Explore Dataset <span>→</span></a>
+    </div>
+    <div class="technology-badges" aria-label="Technology stack">
+      <span><i>CV</i> OpenCV</span><span><i>AL</i> Albumentations</span><span><i>TF</i> TensorFlow</span><span><i>PY</i> Flask</span>
+    </div>
+  </div>
+
+  <div class="hero-stage reveal reveal-delay" aria-label="Museum artifact presentation">
+    <div class="stage-ambient" aria-hidden="true"></div>
+    <div class="stage-arch stage-arch-outer" aria-hidden="true"></div>
+    <div class="stage-arch stage-arch-inner" aria-hidden="true"></div>
+    <div class="stage-light" aria-hidden="true"></div>
+    <div class="stage-label"><span><i class="status-dot"></i> ARTIFACT STUDY / 001</span><span class="mono">SHOWCASE ARTWORK</span></div>
+    <img class="artifact-bust" src="{{ url_for('static', filename='images/museum_bust_full_cutout_optimized.png') }}" alt="Complete marble Roman bust with head, shoulders, draped robe and pedestal" fetchpriority="high">
+    <div class="stage-floor" aria-hidden="true"></div>
+    <article class="study-card study-light"><span class="study-icon">☼</span><div><small>LIGHTING STUDY</small><strong>Controlled illumination</strong><em>Brightness · contrast · gamma</em></div></article>
+    <article class="study-card study-geometry"><span class="study-icon">⌖</span><div><small>GEOMETRIC STUDY</small><strong>Viewing-angle variation</strong><em>Rotation · flip · perspective</em></div></article>
+    <article class="study-card study-quality"><span class="study-icon quality-icon">⌁</span><div><small>QUALITY CHECK</small><strong>Image integrity signals</strong><em>Sharpness · exposure · review</em></div></article>
+
+    <aside class="hero-side-stack" aria-label="Live dataset preview">
+      <section class="stage-info-card preview-info-card">
+        <div class="stage-card-heading"><span>▧</span> AUGMENTATION PREVIEW</div>
+        <div class="preview-pair">
+          <div class="preview-thumb-wrap">
+            {% if home_source %}<img src="{{ home_source.preview_url }}" alt="Original collection photograph">{% else %}<div class="preview-placeholder"><span>＋</span></div>{% endif %}
+            <small>ORIGINAL</small>
+          </div>
+          <span class="preview-arrow" aria-hidden="true">→</span>
+          <div class="preview-thumb-wrap">
+            {% if home_variation %}<img src="{{ home_variation.preview_url }}" alt="Generated augmented variation">{% else %}<div class="preview-placeholder"><span>···</span></div>{% endif %}
+            <small>{% if home_variation %}AUGMENTED{% else %}VARIATION{% endif %}</small>
+          </div>
+        </div>
+        <p class="preview-status">{% if home_variation %}Linked to the same source artifact{% elif home_source %}Generate variations in the Studio{% else %}Your collection preview appears after upload{% endif %}</p>
+      </section>
+      <section class="stage-info-card dataset-info-card">
+        <div class="stage-card-heading"><span>▤</span> DATASET STATUS</div>
+        <div class="dataset-status-row"><span>Original artifacts</span><strong>{{ home_stats.original_artifacts }}</strong></div>
+        <div class="dataset-status-row"><span>Augmented images</span><strong>{{ home_stats.augmented_variations }}</strong></div>
+        <div class="dataset-status-row"><span>Categories</span><strong>{{ home_stats.artifact_categories }}</strong></div>
+        <a href="{{ url_for('dataset_page') }}">Review collection <span>→</span></a>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<section class="stats-strip section-wrap reveal" aria-label="Live workspace statistics">
+  <div class="stats-intro"><span class="eyebrow-small">LIVE WORKSPACE</span><strong>Collection at a glance</strong></div>
+  <div class="stat-cell"><span class="stat-number" data-stat="original_artifacts">{{ home_stats.original_artifacts }}</span><span>Original Artifacts</span></div>
+  <div class="stat-cell"><span class="stat-number" data-stat="augmented_variations">{{ home_stats.augmented_variations }}</span><span>Augmented Variations</span></div>
+  <div class="stat-cell"><span class="stat-number" data-stat="transformations_applied">{{ home_stats.transformations_applied }}</span><span>Transformations Applied</span></div>
+  <div class="stat-cell"><span class="stat-number" data-stat="artifact_categories">{{ home_stats.artifact_categories }}</span><span>Artifact Categories</span></div>
+  <span class="stats-note" id="statsNote">{% if home_stats.is_empty %}No images yet · add a source to begin{% else %}From stored images{% endif %}</span>
+</section>
+
+<section class="section-wrap section-block reveal">
+  <div class="section-heading"><div><div class="eyebrow">THE WORKFLOW</div><h2>From a Single Photograph to a<br><span>TensorFlow-Ready Dataset</span></h2></div><p>Keep every generated image tied to its source. Review controlled variations, then prepare identity-safe partitions for machine learning workflows.</p></div>
+  <div class="workflow-line">
+    <div class="workflow-step"><i>01</i><span class="workflow-icon">↥</span><strong>Original Image</strong><small>JPG, JPEG, PNG or WebP</small></div><div class="workflow-connector">→</div>
+    <div class="workflow-step"><i>02</i><span class="workflow-icon">☼</span><strong>Lighting Variations</strong><small>Brightness, contrast, gamma</small></div><div class="workflow-connector">→</div>
+    <div class="workflow-step"><i>03</i><span class="workflow-icon">⤢</span><strong>Viewing-Angle Transformations</strong><small>Rotation, flips, perspective</small></div><div class="workflow-connector">→</div>
+    <div class="workflow-step"><i>04</i><span class="workflow-icon">⌁</span><strong>Quality Validation</strong><small>Integrity and quality signals</small></div><div class="workflow-connector">→</div>
+    <div class="workflow-step"><i>05</i><span class="workflow-icon">▦</span><strong>TensorFlow Preparation</strong><small>Identity-safe train, validation, test</small></div>
+  </div>
+</section>
+
+<section class="feature-section section-wrap section-block reveal">
+  <div class="feature-intro"><div class="eyebrow">A CAREFUL TOOLKIT</div><h2>Built around how<br>collections are photographed.</h2><p>Small, controlled changes make it easier to examine how image conditions affect downstream research datasets.</p><a class="text-link" href="{{ url_for('about') }}">See project details <span>→</span></a></div>
+  <div class="feature-grid">
+    <article class="feature-card feature-card-large"><div class="feature-topline"><span class="feature-number">01 / LIGHT</span><span class="feature-mark">☼</span></div><div class="mini-light-preview"><span></span><span></span><span></span><i></i></div><h3>Intelligent Lighting Simulation</h3><p>Adjust brightness, contrast, gamma and broad directional illumination with reproducible settings.</p><div class="feature-tags"><span>OPENCV</span><span>SEEDED</span></div></article>
+    <article class="feature-card"><div class="feature-topline"><span class="feature-number">02 / VIEW</span><span class="feature-mark">⌖</span></div><div class="mini-perspective"><i></i><i></i><i></i></div><h3>Geometric Image Augmentation</h3><p>Explore subtle rotation, horizontal and vertical flips, and perspective transforms while keeping the source intact.</p><div class="feature-tags"><span>GEOMETRY</span><span>CONTROLLED</span></div></article>
+    <article class="feature-card"><div class="feature-topline"><span class="feature-number">03 / DATA</span><span class="feature-mark">▤</span></div><div class="mini-dataset"><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Automated Dataset Generation</h3><p>Track image lineage, transformation parameters, dimensions and output-quality indicators.</p><div class="feature-tags"><span>SQLITE</span><span>MANIFEST</span></div></article>
+    <article class="feature-card"><div class="feature-topline"><span class="feature-number">04 / PREP</span><span class="feature-mark">⌘</span></div><div class="mini-tensor"><span>train</span><span>validation</span><span>test</span></div><h3>TensorFlow-Ready Data Preparation</h3><p>Split by source artifact identity before its augmented images enter any partition.</p><div class="feature-tags"><span>TF.DATA</span><span>IDENTITY SAFE</span></div></article>
+  </div>
+</section>
+
+<section class="research-context section-wrap section-block reveal">
+  <div class="research-mark">AA<span>·</span></div>
+  <div class="research-copy"><div class="eyebrow">RESEARCH CONTEXT</div><h2>More image variety.<br><span>Clear limits on what it means.</span></h2></div>
+  <article><span class="panel-kicker">PROBLEM</span><p>Small museum collections may not capture the lighting and viewing conditions found in later photographs. Collecting new images for every condition takes time and access.</p></article>
+  <article><span class="panel-kicker">PROJECT OBJECTIVE</span><p>Build a reproducible workflow for controlled image augmentation, quality review, source tracking and identity-safe TensorFlow dataset preparation.</p></article>
+</section>
+
+<section class="statement-band section-wrap reveal"><span class="statement-orbit">◉</span><div><div class="eyebrow">PROJECT SCOPE</div><h2>Augmentation supports research.<br><span>It does not replace expertise.</span></h2><p>Numerical checks help flag exposure, clipping, sharpness and detail changes. They cannot confirm that archaeological features are preserved. Human visual review remains essential.</p></div><a class="button button-outline" href="{{ url_for('studio') }}">Open the Studio <span>→</span></a></section>
+{% endblock %}
